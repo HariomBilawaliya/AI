@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 const paths = {
   search: <><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></>,
@@ -11,6 +11,8 @@ const paths = {
   arrow: <path d="M6 18 18 6M8 6h10v10"/>,
   globe: <><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></>,
   settings: <><path d="m10 3-.7 2.4-1.5.9-2.4-.6-2 3.4 1.7 1.8v2.2l-1.7 1.8 2 3.4 2.4-.6 1.5.9L10 21h4l.7-2.4 1.5-.9 2.4.6 2-3.4-1.7-1.8v-2.2l1.7-1.8-2-3.4-2.4.6-1.5-.9L14 3Z"/><circle cx="12" cy="12" r="2.7"/></>,
+  light: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></>,
+  dark: <path d="M20.5 15A8.8 8.8 0 0 1 9 3.5 8.8 8.8 0 1 0 20.5 15Z"/>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
   stop: <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>,
   info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></>,
@@ -28,6 +30,12 @@ function Spark({ small = false }: { small?: boolean }) {
     <circle cx="10" cy="37" r="2.8" fill={small ? 'white' : '#FBBC05'}/>
   </svg>
 }
+
+const backgroundCharts = [
+  { kind: 'line', accent: '#4285F4', position: '-left-5 top-7 -rotate-12 lg:left-[11%] lg:top-[7%]' },
+  { kind: 'bars', accent: '#34A853', position: '-right-7 bottom-5 rotate-12 lg:right-[8%] lg:bottom-[7%]' },
+  { kind: 'donut', accent: '#FBBC05', position: 'hidden -rotate-6 lg:block lg:left-[15%] lg:bottom-[8%]' },
+] as const
 
 function BusinessBackdrop() {
   return <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -79,6 +87,25 @@ function BusinessBackdrop() {
         </g>
       </g>
     </svg>
+    {backgroundCharts.map(({ kind, accent, position }) => (
+      <svg key={kind} viewBox="0 0 170 88" className={`absolute w-[118px] text-[#e4edfc] opacity-[.12] blur-[.45px] lg:w-[150px] dark:text-[#385781] ${position}`}>
+        <rect x="1" y="1" width="168" height="86" rx="16" fill="currentColor" stroke={accent} strokeWidth="2"/>
+        <path d="M15 17h41m-41 7h24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round"/>
+        {kind === 'line' && <>
+          <path d="M15 46h140M15 63h140" stroke={accent} strokeDasharray="3 4"/>
+          <path d="m17 66 23-18 22 10 24-21 25 9 19-9 21-15" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <circle cx="151" cy="22" r="4" fill="#EA4335"/>
+        </>}
+        {kind === 'bars' && [20, 33, 28, 45, 39, 52].map((height, index) => (
+          <rect key={index} x={18 + index * 23} y={72 - height} width="12" height={height} rx="3" fill={['#4285F4', accent, '#FBBC05'][index % 3]}/>
+        ))}
+        {kind === 'donut' && <>
+          <circle cx="42" cy="54" r="18" fill="none" stroke="#4285F4" strokeWidth="7"/>
+          <path d="M42 36a18 18 0 0 1 17 24" fill="none" stroke={accent} strokeWidth="7"/>
+          <path d="M78 43h59M78 55h38M78 67h51" stroke="#34A853" strokeWidth="3" strokeLinecap="round"/>
+        </>}
+      </svg>
+    ))}
   </div>
 }
 
@@ -88,6 +115,8 @@ const languages = [
 ] as const
 
 type Language = typeof languages[number]['id']
+const themes = ['light', 'dark'] as const
+type Theme = typeof themes[number]
 
 const copy = {
   hi: {
@@ -95,26 +124,28 @@ const copy = {
     badge: 'AI बिज़नेस सर्च', placeholder: 'आज क्या जानना चाहते हैं?', listening: 'सुन रहा हूँ...',
     language: 'भाषा', profile: 'प्रोफ़ाइल', start: 'माइक्रोफ़ोन चालू करें', stop: 'माइक्रोफ़ोन बंद करें',
     search: 'खोजें', result: 'खोज परिणाम', demo: 'डेमो जवाब', dismiss: 'जवाब बंद करें',
-    suggestions: 'कुछ सुझाव', footer: 'आपका AI व्यापार सहायक', close: 'बंद करें',
-    showSuggestions: 'होमपेज पर सुझाव दिखाएँ', guest: 'आप अतिथि के रूप में यह डेमो इस्तेमाल कर रहे हैं। आपकी खोजें सेव नहीं होतीं।',
+    footer: 'आपका AI व्यापार सहायक', close: 'बंद करें',
+    settings: 'सेटिंग्स', appearance: 'थीम', light: 'लाइट', dark: 'डार्क',
+    guest: 'आप अतिथि के रूप में यह डेमो इस्तेमाल कर रहे हैं। आपकी खोजें सेव नहीं होतीं।',
     unsupported: 'वॉइस इनपुट इस ब्राउज़र में उपलब्ध नहीं है। आप अपना सवाल टाइप कर सकते हैं।',
     permission: 'माइक्रोफ़ोन की अनुमति दें या अपना सवाल टाइप करें।',
     noSpeech: 'आवाज़ नहीं मिल सकी। फिर कोशिश करें या अपना सवाल टाइप करें।',
     failed: 'माइक्रोफ़ोन शुरू नहीं हो सका। आप अपना सवाल टाइप कर सकते हैं।',
-    fallback: 'इस डेमो में लाइव व्यापार डेटा या AI जवाब उपलब्ध नहीं हैं। उदाहरण देखने के लिए किसी सुझाव को चुनें।',
+    fallback: 'इस डेमो में लाइव व्यापार डेटा या AI जवाब उपलब्ध नहीं हैं। उदाहरण के लिए “आज की बिक्री” खोजें।',
   },
   en: {
     heading: "What's selling today?", subtitle: "Get insights about today's business.",
     badge: 'AI BUSINESS SEARCH', placeholder: 'What would you like to know today?', listening: 'Listening...',
     language: 'Language', profile: 'Profile', start: 'Start microphone', stop: 'Stop microphone',
     search: 'Search', result: 'Search result', demo: 'Demo answer', dismiss: 'Dismiss answer',
-    suggestions: 'Try a suggestion', footer: 'Your AI business assistant', close: 'Close',
-    showSuggestions: 'Show suggestions on the homepage', guest: 'You’re using this demo as a guest. Your searches are not saved.',
+    footer: 'Your AI business assistant', close: 'Close',
+    settings: 'Settings', appearance: 'Theme', light: 'Light', dark: 'Dark',
+    guest: 'You’re using this demo as a guest. Your searches are not saved.',
     unsupported: 'Voice input is not available in this browser. You can type your question instead.',
     permission: 'Allow microphone access or type your question.',
     noSpeech: 'No speech was picked up. Try again or type your question.',
     failed: 'The microphone could not start. You can type your question instead.',
-    fallback: 'This demo doesn’t have live business data or AI answers. Choose a suggestion to see an example.',
+    fallback: 'This demo doesn’t have live business data or AI answers. Search for “Today’s Sales” to see an example.',
   },
 }
 
@@ -126,7 +157,21 @@ const suggestions = [
 ] as const
 
 function matchSuggestion(question: string) {
-  return suggestions.find((item) => languages.some(({ id }) => item[id].title.toLowerCase() === question.toLowerCase()))
+  const normalized = question.toLowerCase().replace(/’/g, "'")
+  return suggestions.find((item) => languages.some(({ id }) => item[id].title.toLowerCase() === normalized))
+}
+
+function PreferenceGroup({ label, children }: { label: string; children: ReactNode }) {
+  return <fieldset>
+    <legend className="mb-2 text-sm font-semibold">{label}</legend>
+    <div className="grid grid-cols-2 gap-1 rounded-2xl border border-[#dce7f8] bg-[#f3f7ff] p-1 dark:border-slate-600 dark:bg-[#101827]">{children}</div>
+  </fieldset>
+}
+
+function PreferenceButton({ active, onClick, lang, font = '', children }: {
+  active: boolean; onClick: () => void; lang?: Language; font?: string; children: ReactNode
+}) {
+  return <button type="button" lang={lang} aria-pressed={active} onClick={onClick} className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 text-sm font-semibold ${font} ${active ? 'bg-white text-[#245bb7] shadow-sm ring-1 ring-inset ring-blue-200 dark:bg-blue-950 dark:text-blue-200 dark:ring-blue-400/60' : 'text-[#536178] hover:bg-white dark:text-slate-200 dark:hover:bg-slate-700'}`}>{children}</button>
 }
 
 type VoiceCapture = {
@@ -146,12 +191,18 @@ export default function App() {
   const [language, setLanguage] = useState<Language>('hi')
   const [listening, setListening] = useState(false)
   const [voiceNote, setVoiceNote] = useState('')
-  const [showSuggestions, setShowSuggestions] = useState(true)
+  const [theme, setTheme] = useState<Theme>('light')
+  const [panel, setPanel] = useState<'profile' | 'settings'>('settings')
   const capture = useRef<VoiceCapture | null>(null)
   const input = useRef<HTMLInputElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const text = copy[language]
   const matchedResult = matchSuggestion(result)?.[language]
+
+  function openPanel(next: typeof panel) {
+    setPanel(next)
+    dialog.current?.showModal()
+  }
 
   useEffect(() => () => capture.current?.abort(), [])
   useEffect(() => {
@@ -233,8 +284,8 @@ export default function App() {
   }
 
   return (
-    <div className={`flex min-h-dvh flex-col ${language === 'hi' ? 'font-hindi' : 'font-sans'}`}>
-      <header className="z-10 flex min-h-[74px] flex-wrap items-center justify-between gap-2 border-b border-[#e9edf4] bg-white px-3 py-2 sm:px-10 lg:px-12">
+    <div data-theme={theme} className={`flex min-h-dvh flex-col bg-white text-[#182236] dark:bg-[#101827] dark:text-slate-100 dark:scheme-dark ${language === 'hi' ? 'font-hindi' : 'font-sans'}`}>
+      <header className="z-10 flex min-h-[74px] flex-wrap items-center justify-between gap-2 border-b border-[#e9edf4] bg-white px-3 py-2 sm:px-10 lg:px-12 dark:border-slate-700 dark:bg-[#121c2e]">
         <button type="button" onClick={reset} lang="en" aria-label="Vyapar AI home" className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl font-sans">
           <span className="grid size-[35px] place-items-center rounded-[11px] bg-[#eaf2ff] shadow-[0_3px_8px_#4285f42b]">
             <svg aria-hidden="true" viewBox="0 0 32 32" className="size-7" strokeLinecap="round" strokeLinejoin="round">
@@ -246,15 +297,11 @@ export default function App() {
               <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1zM5 27h22" fill="none" stroke="#254066" strokeWidth="1.5"/>
             </svg>
           </span>
-          <span className="text-[19px] font-bold tracking-[-0.055em] text-[#192437]">Sells <span className="text-[#2763cc]">Analyzer</span></span>
+          <span className="text-[19px] font-bold tracking-[-0.055em]">Sells <span className="text-[#2763cc] dark:text-blue-300">Analyzer</span></span>
         </button>
         <div className="flex items-center gap-2 sm:gap-4">
-          <div role="group" aria-label={text.language} className="flex items-center gap-0.5 rounded-full border border-[#e5ebf5] bg-[#f6f8fc] p-0.5">
-            {languages.map(({ id, label }) => (
-              <button key={id} type="button" lang={id} aria-pressed={language === id} onClick={() => switchLanguage(id)} className={`min-h-11 min-w-11 cursor-pointer rounded-full px-2 text-sm font-semibold sm:px-3 ${id === 'hi' ? 'font-hindi' : 'font-sans'} ${language === id ? 'bg-white text-[#245bb7] shadow-sm' : 'text-[#536178] hover:bg-white'}`}>{label}</button>
-            ))}
-          </div>
-          <button type="button" onClick={() => dialog.current?.showModal()} aria-label={text.profile} aria-haspopup="dialog" className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#dbe8ff] bg-[#e8f1ff] font-sans text-[15px] font-semibold text-[#285ab3] hover:bg-[#dbeaff]"><span lang="en">A</span></button>
+          <button type="button" onClick={() => openPanel('settings')} aria-label={text.settings} aria-haspopup="dialog" className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#dbe8ff] text-[#536178] hover:bg-[#edf4ff] dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"><Icon name="settings"/></button>
+          <button type="button" onClick={() => openPanel('profile')} aria-label={text.profile} aria-haspopup="dialog" className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#dbe8ff] bg-[#e8f1ff] font-sans text-[15px] font-semibold text-[#285ab3] hover:bg-[#dbeaff] dark:border-blue-400/40 dark:bg-blue-950 dark:text-blue-200 dark:hover:bg-blue-900"><span lang="en">A</span></button>
         </div>
       </header>
 
@@ -271,52 +318,57 @@ export default function App() {
               <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1zM5 27h22" fill="none" stroke="#254066" strokeWidth="1.5"/>
             </svg>
           </div>
-          <div className="mt-[22px] inline-flex items-center gap-2 rounded-full border border-[#dfeaff] bg-[#edf4ff] px-3.5 py-1 text-sm font-semibold text-[#285cb5]"><span className="size-1.5 rounded-full bg-[#4285F4]"/>{text.badge}</div>
-          <h1 className="mt-5 text-center text-[clamp(29px,7.4vw,54px)] leading-[1.28] font-bold tracking-[-0.045em] text-[#182236] sm:mt-[22px]">{text.heading}</h1>
-          <p className="mt-2 text-center text-base leading-7 text-[#57647a] sm:text-lg">{text.subtitle}</p>
+          <div className="mt-[22px] inline-flex items-center gap-2 rounded-full border border-[#dfeaff] bg-[#edf4ff] px-3.5 py-1 text-sm font-semibold text-[#285cb5] dark:border-blue-400/40 dark:bg-blue-950 dark:text-blue-200"><span className="size-1.5 rounded-full bg-[#4285F4]"/>{text.badge}</div>
+          <h1 className="mt-5 text-center text-[clamp(29px,7.4vw,54px)] leading-[1.28] font-bold tracking-[-0.045em] sm:mt-[22px]">{text.heading}</h1>
+          <p className="mt-2 text-center text-base leading-7 text-[#57647a] sm:text-lg dark:text-slate-300">{text.subtitle}</p>
 
           <div className="mt-7 w-full max-w-[730px] sm:mt-8">
-            <form onSubmit={submit} role="search" className="flex min-h-[66px] w-full items-center gap-2 rounded-[22px] border border-[#dce4f0] bg-white py-2 pr-2 pl-3.5 shadow-[0_8px_25px_#294a8110,0_2px_6px_#294a810a] transition-colors hover:border-[#4285F4] focus-within:border-[#4285F4] sm:min-h-[74px] sm:gap-3.5 sm:rounded-[25px] sm:pr-3 sm:pl-5">
-              <Icon name="search" className="size-[22px] shrink-0 text-[#5e7190] sm:size-6"/>
-              <input ref={input} value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => { if (listening) stopVoice() }} aria-label={text.placeholder} placeholder={listening ? text.listening : text.placeholder} className={`min-h-11 min-w-0 flex-1 bg-transparent text-[15px] text-[#182236] placeholder:text-[#5e6e86] focus-visible:outline-hidden sm:text-[17px] ${language === 'hi' ? 'pt-1' : ''}`}/>
-              <button type="button" aria-label={listening ? text.stop : text.start} aria-pressed={listening} onClick={toggleVoice} className={`relative isolate grid size-11 shrink-0 cursor-pointer place-items-center rounded-full ${listening ? 'bg-[#e2eeff] text-[#205cc2]' : 'text-[#50637f] hover:bg-[#edf4ff] hover:text-[#205cc2]'}`}>
+            <form onSubmit={submit} role="search" className="flex min-h-[66px] w-full items-center gap-2 rounded-[22px] border border-[#dce4f0] bg-white py-2 pr-2 pl-3.5 shadow-[0_8px_25px_#294a8110,0_2px_6px_#294a810a] transition-colors hover:border-[#4285F4] focus-within:border-[#4285F4] sm:min-h-[74px] sm:gap-3.5 sm:rounded-[25px] sm:pr-3 sm:pl-5 dark:border-slate-600 dark:bg-[#19263b] dark:hover:border-blue-300 dark:focus-within:border-blue-300">
+              <Icon name="search" className="size-[22px] shrink-0 text-[#5e7190] sm:size-6 dark:text-slate-300"/>
+              <input ref={input} value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => { if (listening) stopVoice() }} aria-label={text.placeholder} placeholder={listening ? text.listening : text.placeholder} className={`min-h-11 min-w-0 flex-1 bg-transparent text-[15px] placeholder:text-[#5e6e86] focus-visible:outline-hidden sm:text-[17px] dark:placeholder:text-slate-300 ${language === 'hi' ? 'pt-1' : ''}`}/>
+              <button type="button" aria-label={listening ? text.stop : text.start} aria-pressed={listening} onClick={toggleVoice} className={`relative isolate grid size-11 shrink-0 cursor-pointer place-items-center rounded-full ${listening ? 'bg-[#e2eeff] text-[#205cc2] dark:bg-blue-900 dark:text-blue-200' : 'text-[#50637f] hover:bg-[#edf4ff] hover:text-[#205cc2] dark:text-slate-200 dark:hover:bg-slate-700'}`}>
                 {listening && <span className="absolute inset-1 -z-10 animate-ping rounded-full bg-[#4285F4]/25 motion-reduce:animate-none"/>}
                 <Icon name={listening ? 'stop' : 'mic'} className="size-[21px]"/>
               </button>
-              <span aria-hidden="true" className="hidden h-6 w-px bg-[#e7ebf2] sm:block"/>
+              <span aria-hidden="true" className="hidden h-6 w-px bg-[#e7ebf2] sm:block dark:bg-slate-600"/>
               <button type="submit" aria-label={text.search} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[14px] bg-[#2864ce] text-white shadow-[0_3px_8px_#2864ce36] hover:bg-[#204fa6] sm:size-12"><Icon name="send" className="size-[22px]"/></button>
             </form>
             <div aria-live="polite">
-              {listening && <p className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#245bb7]"><span className="size-2 animate-pulse rounded-full bg-[#4285F4]"/>{text.listening}</p>}
-              {voiceNote && <p className="mt-2 text-center text-sm text-[#57647a]">{voiceNote}</p>}
+              {listening && <p className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#245bb7] dark:text-blue-200"><span className="size-2 animate-pulse rounded-full bg-[#4285F4]"/>{text.listening}</p>}
+              {voiceNote && <p className="mt-2 text-center text-sm text-[#57647a] dark:text-slate-300">{voiceNote}</p>}
             </div>
           </div>
 
-          {result && <section aria-label={text.result} aria-live="polite" className="relative mt-5 w-full max-w-[730px] rounded-[20px] border border-[#dce7f8] bg-white p-5 pr-14 shadow-sm">
-            <span className="text-sm font-semibold text-[#285cb5]">{text.demo}</span>
+          {result && <section aria-label={text.result} aria-live="polite" className="relative mt-5 w-full max-w-[730px] rounded-[20px] border border-[#dce7f8] bg-white p-5 pr-14 shadow-sm dark:border-slate-600 dark:bg-[#19263b]">
+            <span className="text-sm font-semibold text-[#285cb5] dark:text-blue-200">{text.demo}</span>
             <h2 className="mt-2 text-lg font-bold wrap-anywhere">{matchedResult?.title ?? result}</h2>
-            <p className="mt-1 text-[15px] leading-7 text-[#536178]">{matchedResult?.answer ?? text.fallback}</p>
-            <button type="button" aria-label={text.dismiss} onClick={() => { setResult(''); input.current?.focus() }} className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
+            <p className="mt-1 text-[15px] leading-7 text-[#536178] dark:text-slate-300">{matchedResult?.answer ?? text.fallback}</p>
+            <button type="button" aria-label={text.dismiss} onClick={() => { setResult(''); input.current?.focus() }} className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff] dark:text-slate-200 dark:hover:bg-slate-700"><Icon name="close"/></button>
           </section>}
 
         </div>
       </main>
 
-      <footer className="flex min-h-[65px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e9edf4] bg-white/75 px-4 py-3 text-sm text-[#536178] sm:px-10 lg:px-12">
+      <footer className="flex min-h-[65px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e9edf4] bg-white/75 px-4 py-3 text-sm text-[#536178] sm:px-10 lg:px-12 dark:border-slate-700 dark:bg-[#121c2e] dark:text-slate-300">
         <div className="flex items-center gap-2"><span className="mb-0.5 size-[7px] shrink-0 rounded-full bg-[#34A853]"/>{text.footer}</div>
         <div className="flex items-center gap-2"><Icon name="globe" className="mb-0.5 size-[17px]"/>{languages.find(({ id }) => id === language)?.label}</div>
       </footer>
 
-      <dialog ref={dialog} aria-labelledby="panel-title" className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-3xl border border-[#e5eaf3] bg-white p-6 text-[#182236] shadow-xl backdrop:bg-[#172339]/30">
+      <dialog ref={dialog} aria-labelledby="panel-title" className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-3xl border border-[#e5eaf3] bg-white p-6 text-[#182236] shadow-xl backdrop:bg-[#172339]/45 dark:border-slate-600 dark:bg-[#19263b] dark:text-slate-100 dark:backdrop:bg-black/60">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="panel-title" className="text-xl font-bold">{text.profile}</h2>
-          <button type="button" aria-label={text.close} autoFocus onClick={() => dialog.current?.close()} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
+          <h2 id="panel-title" className="text-xl font-bold">{text[panel]}</h2>
+          <button type="button" aria-label={text.close} autoFocus onClick={() => dialog.current?.close()} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff] dark:text-slate-200 dark:hover:bg-slate-700"><Icon name="close"/></button>
         </div>
-        <p className="mt-3 text-[15px] leading-7 text-[#536178]">{text.guest}</p>
-        <label className="mt-3 flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl bg-[#f3f7ff] px-3 text-[15px]">
-          {text.showSuggestions}
-          <input type="checkbox" checked={showSuggestions} onChange={(event) => setShowSuggestions(event.target.checked)} className="size-5 shrink-0 accent-[#2864ce]"/>
-        </label>
+        {panel === 'profile' ? <p className="mt-3 text-[15px] leading-7 text-[#536178] dark:text-slate-300">{text.guest}</p> : (
+          <div className="mt-4 grid gap-5">
+            <PreferenceGroup label={text.language}>
+              {languages.map(({ id, label }) => <PreferenceButton key={id} active={language === id} onClick={() => switchLanguage(id)} lang={id} font={id === 'hi' ? 'font-hindi' : 'font-sans'}>{label}</PreferenceButton>)}
+            </PreferenceGroup>
+            <PreferenceGroup label={text.appearance}>
+              {themes.map((id) => <PreferenceButton key={id} active={theme === id} onClick={() => setTheme(id)}><Icon name={id} className="size-[17px]"/>{text[id]}</PreferenceButton>)}
+            </PreferenceGroup>
+          </div>
+        )}
       </dialog>
     </div>
   )
