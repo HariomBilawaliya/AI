@@ -299,22 +299,6 @@ export default function App() {
             <button type="button" aria-label={text.dismiss} onClick={() => { setResult(''); input.current?.focus() }} className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
           </section>}
 
-          {showSuggestions && <section aria-labelledby="suggestions-heading" className="mt-9 w-full sm:mt-[43px]">
-            <h2 id="suggestions-heading" className="mb-4 flex items-center justify-center gap-2.5 text-center text-sm font-medium text-[#516079]">
-              <span className="h-px w-6 bg-[#dfe6f2]" aria-hidden="true"/>{text.suggestions}<span className="h-px w-6 bg-[#dfe6f2]" aria-hidden="true"/>
-            </h2>
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-              {suggestions.map((item) => (
-                <button key={item.icon} type="button" onClick={() => search(item[language].title)} className="group flex min-h-[106px] min-w-0 cursor-pointer flex-col items-start justify-between gap-3 rounded-[17px] border border-[#e5eaf3] bg-white p-3 text-left shadow-[0_3px_10px_#253c6307] transition-colors hover:border-[#a3c3f9] hover:bg-[#fbfdff] sm:min-h-[111px] sm:p-3.5">
-                  <span className="flex w-full items-start justify-between gap-2">
-                    <span className={`grid size-9 place-items-center rounded-[10px] ${item.color}`}><Icon name={item.icon}/></span>
-                    <Icon name="arrow" className="mt-0.5 size-[15px] text-[#697a94] group-hover:text-[#2563c5]"/>
-                  </span>
-                  <span className="text-sm leading-[1.4] font-semibold text-[#25334b]">{item[language].title}</span>
-                </button>
-              ))}
-            </div>
-          </section>}
         </div>
       </main>
 
