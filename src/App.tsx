@@ -31,7 +31,7 @@ function Spark({ small = false }: { small?: boolean }) {
 
 function BusinessBackdrop() {
   return <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_39%,#ffffff_13%,transparent_71%)]"/>
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_7%_60%,#4285f412,transparent_44%),radial-gradient(ellipse_at_93%_32%,#4285f417,transparent_40%),radial-gradient(ellipse_at_92%_85%,#34a8530e,transparent_38%)]"/>
     <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className="absolute top-0 left-1/2 hidden h-full w-full min-w-[1180px] -translate-x-1/2 lg:block">
       <defs>
         <linearGradient id="chart-wash" x2="0" y2="1"><stop stopColor="#4285F4" stopOpacity=".48"/><stop offset="1" stopColor="#4285F4" stopOpacity="0"/></linearGradient>
@@ -82,12 +82,52 @@ function BusinessBackdrop() {
   </div>
 }
 
-const suggestions = [
-  { title: 'आज की बिक्री का विश्लेषण', icon: 'sales', color: 'bg-[#eaf2ff] text-[#225cc4]', answer: 'आज की बिक्री को समझने के लिए कुल बिक्री, ऑर्डर की संख्या और प्रति ऑर्डर औसत बिक्री देखें। फिर इनकी तुलना पिछले कारोबारी दिन से करें।' },
-  { title: 'बाजार के नए ट्रेंड', icon: 'trend', color: 'bg-[#e7f5ec] text-[#20723d]', answer: 'बाजार के रुझान पहचानने के लिए ग्राहक किन उत्पादों के बारे में पूछ रहे हैं, किनकी बिक्री बढ़ रही है और प्रतिस्पर्धी क्या पेश कर रहे हैं, इन तीन संकेतों को साथ देखें।' },
-  { title: 'व्यापार की खबरें', icon: 'news', color: 'bg-[#fff5db] text-[#855602]', answer: 'इस डेमो में लाइव खबरें उपलब्ध नहीं हैं। अपने क्षेत्र की खबरें देखते समय कीमतों, नई नीतियों और आपूर्ति में बदलाव पर ध्यान दें।' },
-  { title: 'मुनाफे की जानकारी', icon: 'profit', color: 'bg-[#fcece9] text-[#b33c30]', answer: 'शुद्ध मुनाफा निकालने के लिए कुल बिक्री में से माल की लागत, संचालन खर्च और कर घटाएँ। मुनाफे का प्रतिशत जानने के लिए शुद्ध मुनाफे को कुल बिक्री से भाग देकर 100 से गुणा करें।' },
+const languages = [
+  { id: 'hi', label: 'हिन्दी' },
+  { id: 'en', label: 'English' },
 ] as const
+
+type Language = typeof languages[number]['id']
+
+const copy = {
+  hi: {
+    heading: 'आज क्या बिक्री हो रही है?', subtitle: 'आज के व्यापार की जानकारी बताइए।',
+    badge: 'AI बिज़नेस सर्च', placeholder: 'आज क्या जानना चाहते हैं?', listening: 'सुन रहा हूँ...',
+    language: 'भाषा', profile: 'प्रोफ़ाइल', start: 'माइक्रोफ़ोन चालू करें', stop: 'माइक्रोफ़ोन बंद करें',
+    search: 'खोजें', result: 'खोज परिणाम', demo: 'डेमो जवाब', dismiss: 'जवाब बंद करें',
+    suggestions: 'कुछ सुझाव', footer: 'आपका AI व्यापार सहायक', close: 'बंद करें',
+    showSuggestions: 'होमपेज पर सुझाव दिखाएँ', guest: 'आप अतिथि के रूप में यह डेमो इस्तेमाल कर रहे हैं। आपकी खोजें सेव नहीं होतीं।',
+    unsupported: 'वॉइस इनपुट इस ब्राउज़र में उपलब्ध नहीं है। आप अपना सवाल टाइप कर सकते हैं।',
+    permission: 'माइक्रोफ़ोन की अनुमति दें या अपना सवाल टाइप करें।',
+    noSpeech: 'आवाज़ नहीं मिल सकी। फिर कोशिश करें या अपना सवाल टाइप करें।',
+    failed: 'माइक्रोफ़ोन शुरू नहीं हो सका। आप अपना सवाल टाइप कर सकते हैं।',
+    fallback: 'इस डेमो में लाइव व्यापार डेटा या AI जवाब उपलब्ध नहीं हैं। उदाहरण देखने के लिए किसी सुझाव को चुनें।',
+  },
+  en: {
+    heading: "What's selling today?", subtitle: "Get insights about today's business.",
+    badge: 'AI BUSINESS SEARCH', placeholder: 'What would you like to know today?', listening: 'Listening...',
+    language: 'Language', profile: 'Profile', start: 'Start microphone', stop: 'Stop microphone',
+    search: 'Search', result: 'Search result', demo: 'Demo answer', dismiss: 'Dismiss answer',
+    suggestions: 'Try a suggestion', footer: 'Your AI business assistant', close: 'Close',
+    showSuggestions: 'Show suggestions on the homepage', guest: 'You’re using this demo as a guest. Your searches are not saved.',
+    unsupported: 'Voice input is not available in this browser. You can type your question instead.',
+    permission: 'Allow microphone access or type your question.',
+    noSpeech: 'No speech was picked up. Try again or type your question.',
+    failed: 'The microphone could not start. You can type your question instead.',
+    fallback: 'This demo doesn’t have live business data or AI answers. Choose a suggestion to see an example.',
+  },
+}
+
+const suggestions = [
+  { icon: 'sales', color: 'bg-[#eaf2ff] text-[#225cc4]', hi: { title: 'आज की बिक्री', answer: 'कुल बिक्री, ऑर्डर की संख्या और प्रति ऑर्डर औसत बिक्री की तुलना पिछले कारोबारी दिन से करें।' }, en: { title: "Today's Sales", answer: 'Compare total sales, order count, and average order value with the previous business day.' } },
+  { icon: 'trend', color: 'bg-[#e7f5ec] text-[#20723d]', hi: { title: 'बाजार के ट्रेंड', answer: 'बाजार के रुझान समझने के लिए ग्राहकों की पूछताछ, बिक्री में बदलाव और प्रतिस्पर्धियों की पेशकश देखें।' }, en: { title: 'Market Trends', answer: 'Look at what customers are asking for, which products are gaining sales, and what competitors are offering.' } },
+  { icon: 'news', color: 'bg-[#fff5db] text-[#855602]', hi: { title: 'व्यापार की खबरें', answer: 'इस डेमो में लाइव खबरें उपलब्ध नहीं हैं। अपने क्षेत्र में कीमतों, नीतियों और आपूर्ति में बदलाव पर नज़र रखें।' }, en: { title: 'Business News', answer: 'Live news isn’t available in this demo. Look for changes in prices, policy, and supply in your sector.' } },
+  { icon: 'profit', color: 'bg-[#fcece9] text-[#b33c30]', hi: { title: 'मुनाफे का विश्लेषण', answer: 'शुद्ध मुनाफा निकालने के लिए कुल बिक्री में से माल की लागत, संचालन खर्च और कर घटाएँ।' }, en: { title: 'Profit Analysis', answer: 'To calculate net profit, subtract the cost of goods, operating expenses, and taxes from total sales.' } },
+] as const
+
+function matchSuggestion(question: string) {
+  return suggestions.find((item) => languages.some(({ id }) => item[id].title.toLowerCase() === question.toLowerCase()))
+}
 
 type VoiceCapture = {
   lang: string
@@ -102,26 +142,36 @@ type VoiceCapture = {
 
 export default function App() {
   const [query, setQuery] = useState('')
-  const [result, setResult] = useState<{ question: string; answer: string } | null>(null)
+  const [result, setResult] = useState('')
+  const [language, setLanguage] = useState<Language>('hi')
   const [listening, setListening] = useState(false)
   const [voiceNote, setVoiceNote] = useState('')
   const [showSuggestions, setShowSuggestions] = useState(true)
-  const [panel, setPanel] = useState<'settings' | 'profile' | null>(null)
   const capture = useRef<VoiceCapture | null>(null)
   const input = useRef<HTMLInputElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const text = copy[language]
+  const matchedResult = matchSuggestion(result)?.[language]
 
   useEffect(() => () => capture.current?.abort(), [])
-
-  function openPanel(next: 'settings' | 'profile') {
-    setPanel(next)
-    dialog.current?.showModal()
-  }
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = `Vyapar AI — ${copy[language].footer}`
+  }, [language])
 
   function stopVoice() {
-    capture.current?.stop()
+    const speech = capture.current
+    capture.current = null
+    speech?.abort()
     setListening(false)
     setVoiceNote('')
+  }
+
+  function switchLanguage(next: Language) {
+    if (next === language) return
+    stopVoice()
+    setQuery((current) => matchSuggestion(current)?.[next].title ?? current)
+    setLanguage(next)
   }
 
   function toggleVoice() {
@@ -131,13 +181,15 @@ export default function App() {
     const browser = window as Window & { SpeechRecognition?: new () => VoiceCapture; webkitSpeechRecognition?: new () => VoiceCapture }
     const Recognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition
     if (!Recognition) {
-      setVoiceNote('वॉइस इनपुट इस ब्राउज़र में उपलब्ध नहीं है। आप अपना सवाल टाइप कर सकते हैं।')
+      setVoiceNote(text.unsupported)
       return
     }
     const speech = new Recognition()
-    speech.lang = 'hi-IN'
+    speech.lang = language === 'hi' ? 'hi-IN' : 'en-IN'
     speech.interimResults = true
-    speech.onresult = ({ results }) => setQuery(Array.from(results, (item) => item[0].transcript).join(' '))
+    speech.onresult = ({ results }) => {
+      if (capture.current === speech) setQuery(Array.from(results, (item) => item[0].transcript).join(' '))
+    }
     speech.onend = () => {
       if (capture.current !== speech) return
       capture.current = null
@@ -146,7 +198,7 @@ export default function App() {
     speech.onerror = ({ error }) => {
       if (capture.current !== speech) return
       setListening(false)
-      if (error !== 'aborted') setVoiceNote(error === 'not-allowed' ? 'माइक्रोफ़ोन की अनुमति दें या अपना सवाल टाइप करें।' : 'आवाज़ नहीं मिल सकी। फिर कोशिश करें या अपना सवाल टाइप करें।')
+      if (error !== 'aborted') setVoiceNote(error === 'not-allowed' ? text.permission : text.noSpeech)
     }
     capture.current = speech
     try {
@@ -154,11 +206,11 @@ export default function App() {
     } catch {
       capture.current = null
       setListening(false)
-      setVoiceNote('माइक्रोफ़ोन शुरू नहीं हो सका। आप अपना सवाल टाइप कर सकते हैं।')
+      setVoiceNote(text.failed)
     }
   }
 
-  function search(question: string, answer?: string) {
+  function search(question: string) {
     const value = question.trim()
     if (!value) {
       input.current?.focus()
@@ -166,10 +218,7 @@ export default function App() {
     }
     stopVoice()
     setQuery(value)
-    setResult({
-      question: value,
-      answer: answer ?? suggestions.find((item) => item.title === value)?.answer ?? 'इस डेमो में लाइव व्यापार डेटा या AI जवाब उपलब्ध नहीं हैं। उदाहरण देखने के लिए नीचे दिए गए किसी सुझाव को चुनें।',
-    })
+    setResult(value)
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -180,19 +229,23 @@ export default function App() {
   function reset() {
     stopVoice()
     setQuery('')
-    setResult(null)
+    setResult('')
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="z-10 flex min-h-[74px] items-center justify-between gap-3 border-b border-[#e9edf4] bg-white px-4 sm:px-10 lg:px-12">
-        <button type="button" onClick={reset} lang="en" aria-label="Vyapar AI home" className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl">
+    <div className={`flex min-h-dvh flex-col ${language === 'hi' ? 'font-hindi' : 'font-sans'}`}>
+      <header className="z-10 flex min-h-[74px] flex-wrap items-center justify-between gap-2 border-b border-[#e9edf4] bg-white px-3 py-2 sm:px-10 lg:px-12">
+        <button type="button" onClick={reset} lang="en" aria-label="Vyapar AI home" className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl font-sans">
           <span className="grid size-[35px] place-items-center rounded-[11px] bg-[#336fdc] shadow-[0_3px_8px_#4285f438]"><Spark small /></span>
           <span className="text-[19px] font-bold tracking-[-0.055em] text-[#192437]">Vyapar <span className="text-[#2763cc]">AI</span></span>
         </button>
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <button type="button" onClick={() => openPanel('settings')} aria-label="सेटिंग्स" aria-haspopup="dialog" className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#e6ebf3] bg-white text-[#536178] hover:bg-[#eef4ff]"><Icon name="settings" /></button>
-          <button type="button" onClick={() => openPanel('profile')} aria-label="प्रोफ़ाइल" aria-haspopup="dialog" className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#dbe8ff] bg-[#e8f1ff] text-[15px] font-semibold text-[#285ab3] hover:bg-[#dbeaff]"><span lang="en">A</span></button>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div role="group" aria-label={text.language} className="flex items-center gap-0.5 rounded-full border border-[#e5ebf5] bg-[#f6f8fc] p-0.5">
+            {languages.map(({ id, label }) => (
+              <button key={id} type="button" lang={id} aria-pressed={language === id} onClick={() => switchLanguage(id)} className={`min-h-11 min-w-11 cursor-pointer rounded-full px-2 text-sm font-semibold sm:px-3 ${id === 'hi' ? 'font-hindi' : 'font-sans'} ${language === id ? 'bg-white text-[#245bb7] shadow-sm' : 'text-[#536178] hover:bg-white'}`}>{label}</button>
+            ))}
+          </div>
+          <button type="button" onClick={() => dialog.current?.showModal()} aria-label={text.profile} aria-haspopup="dialog" className="grid size-11 cursor-pointer place-items-center rounded-full border border-[#dbe8ff] bg-[#e8f1ff] font-sans text-[15px] font-semibold text-[#285ab3] hover:bg-[#dbeaff]"><span lang="en">A</span></button>
         </div>
       </header>
 
@@ -200,46 +253,46 @@ export default function App() {
         <BusinessBackdrop />
         <div className="relative z-[1] flex w-full max-w-[788px] flex-col items-center">
           <div className="grid size-[72px] place-items-center rounded-[22px] border border-[#e8eef9] bg-white shadow-[0_6px_24px_#3970ca16,0_2px_4px_#3b61a408] sm:size-[80px] sm:rounded-[24px]"><Spark /></div>
-          <div className="mt-[22px] inline-flex items-center gap-2 rounded-full border border-[#dfeaff] bg-[#edf4ff] px-3.5 pt-[5px] pb-[3px] font-hindi text-[14px] font-semibold text-[#285cb5]"><span className="mb-0.5 size-1.5 rounded-full bg-[#4285F4]"/>AI बिज़नेस सर्च</div>
-          <h1 className="mt-5 text-center font-hindi text-[clamp(29px,7.4vw,54px)] leading-[1.28] font-bold tracking-[-0.045em] text-[#182236] sm:mt-[22px]">आज क्या बिक्री हो रही है?</h1>
-          <p className="mt-2 text-center font-hindi text-[16px] leading-7 text-[#57647a] sm:text-[18px]">आज के व्यापार की जानकारी बताइए।</p>
+          <div className="mt-[22px] inline-flex items-center gap-2 rounded-full border border-[#dfeaff] bg-[#edf4ff] px-3.5 py-1 text-sm font-semibold text-[#285cb5]"><span className="size-1.5 rounded-full bg-[#4285F4]"/>{text.badge}</div>
+          <h1 className="mt-5 text-center text-[clamp(29px,7.4vw,54px)] leading-[1.28] font-bold tracking-[-0.045em] text-[#182236] sm:mt-[22px]">{text.heading}</h1>
+          <p className="mt-2 text-center text-base leading-7 text-[#57647a] sm:text-lg">{text.subtitle}</p>
 
           <div className="mt-7 w-full max-w-[730px] sm:mt-8">
             <form onSubmit={submit} role="search" className="flex min-h-[66px] w-full items-center gap-2 rounded-[22px] border border-[#dce4f0] bg-white py-2 pr-2 pl-3.5 shadow-[0_8px_25px_#294a8110,0_2px_6px_#294a810a] transition-colors hover:border-[#4285F4] focus-within:border-[#4285F4] sm:min-h-[74px] sm:gap-3.5 sm:rounded-[25px] sm:pr-3 sm:pl-5">
               <Icon name="search" className="size-[22px] shrink-0 text-[#5e7190] sm:size-6"/>
-              <input ref={input} value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => { if (listening) stopVoice() }} aria-label="आज क्या जानना चाहते हैं?" placeholder={listening ? 'सुन रहा हूँ...' : 'आज क्या जानना चाहते हैं?'} className="min-h-11 min-w-0 flex-1 rounded-md bg-transparent pt-1 font-hindi text-[15px] text-[#182236] placeholder:text-[#5e6e86] focus-visible:outline-[#4285F4] focus-visible:outline-offset-0 sm:text-[17px]"/>
-              <button type="button" aria-label={listening ? 'माइक्रोफ़ोन बंद करें' : 'माइक्रोफ़ोन चालू करें'} aria-pressed={listening} onClick={toggleVoice} className={`relative isolate grid size-11 shrink-0 cursor-pointer place-items-center rounded-full ${listening ? 'bg-[#e2eeff] text-[#205cc2]' : 'text-[#50637f] hover:bg-[#edf4ff] hover:text-[#205cc2]'}`}>
+              <input ref={input} value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => { if (listening) stopVoice() }} aria-label={text.placeholder} placeholder={listening ? text.listening : text.placeholder} className={`min-h-11 min-w-0 flex-1 rounded-md bg-transparent text-[15px] text-[#182236] placeholder:text-[#5e6e86] focus-visible:outline-[#4285F4] focus-visible:outline-offset-0 sm:text-[17px] ${language === 'hi' ? 'pt-1' : ''}`}/>
+              <button type="button" aria-label={listening ? text.stop : text.start} aria-pressed={listening} onClick={toggleVoice} className={`relative isolate grid size-11 shrink-0 cursor-pointer place-items-center rounded-full ${listening ? 'bg-[#e2eeff] text-[#205cc2]' : 'text-[#50637f] hover:bg-[#edf4ff] hover:text-[#205cc2]'}`}>
                 {listening && <span className="absolute inset-1 -z-10 animate-ping rounded-full bg-[#4285F4]/25 motion-reduce:animate-none"/>}
                 <Icon name={listening ? 'stop' : 'mic'} className="size-[21px]"/>
               </button>
               <span aria-hidden="true" className="hidden h-6 w-px bg-[#e7ebf2] sm:block"/>
-              <button type="submit" aria-label="खोजें" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[14px] bg-[#2864ce] text-white shadow-[0_3px_8px_#2864ce36] hover:bg-[#204fa6] sm:size-12"><Icon name="send" className="size-[22px]"/></button>
+              <button type="submit" aria-label={text.search} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[14px] bg-[#2864ce] text-white shadow-[0_3px_8px_#2864ce36] hover:bg-[#204fa6] sm:size-12"><Icon name="send" className="size-[22px]"/></button>
             </form>
             <div aria-live="polite">
-              {listening && <p className="mt-3 flex items-center justify-center gap-2 font-hindi text-sm font-semibold text-[#245bb7]"><span className="size-2 animate-pulse rounded-full bg-[#4285F4]"/>सुन रहा हूँ...</p>}
-              {voiceNote && <p className="mt-2 text-center font-hindi text-sm text-[#57647a]">{voiceNote}</p>}
+              {listening && <p className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#245bb7]"><span className="size-2 animate-pulse rounded-full bg-[#4285F4]"/>{text.listening}</p>}
+              {voiceNote && <p className="mt-2 text-center text-sm text-[#57647a]">{voiceNote}</p>}
             </div>
           </div>
 
-          {result && <section aria-label="खोज परिणाम" aria-live="polite" className="relative mt-5 w-full max-w-[730px] rounded-[20px] border border-[#dce7f8] bg-white p-5 pr-14 font-hindi shadow-sm">
-            <span className="text-sm font-semibold text-[#285cb5]">डेमो जवाब</span>
-            <h2 className="mt-2 text-lg font-bold">{result.question}</h2>
-            <p className="mt-1 text-[15px] leading-7 text-[#536178]">{result.answer}</p>
-            <button type="button" aria-label="जवाब बंद करें" onClick={() => { setResult(null); input.current?.focus() }} className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
+          {result && <section aria-label={text.result} aria-live="polite" className="relative mt-5 w-full max-w-[730px] rounded-[20px] border border-[#dce7f8] bg-white p-5 pr-14 shadow-sm">
+            <span className="text-sm font-semibold text-[#285cb5]">{text.demo}</span>
+            <h2 className="mt-2 text-lg font-bold wrap-anywhere">{matchedResult?.title ?? result}</h2>
+            <p className="mt-1 text-[15px] leading-7 text-[#536178]">{matchedResult?.answer ?? text.fallback}</p>
+            <button type="button" aria-label={text.dismiss} onClick={() => { setResult(''); input.current?.focus() }} className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
           </section>}
 
           {showSuggestions && <section aria-labelledby="suggestions-heading" className="mt-9 w-full sm:mt-[43px]">
-            <h2 id="suggestions-heading" className="mb-4 flex items-center justify-center gap-2.5 text-center font-hindi text-sm font-medium text-[#516079]">
-              <span className="h-px w-6 bg-[#dfe6f2]" aria-hidden="true"/>कुछ सुझाव<span className="h-px w-6 bg-[#dfe6f2]" aria-hidden="true"/>
+            <h2 id="suggestions-heading" className="mb-4 flex items-center justify-center gap-2.5 text-center text-sm font-medium text-[#516079]">
+              <span className="h-px w-6 bg-[#dfe6f2]" aria-hidden="true"/>{text.suggestions}<span className="h-px w-6 bg-[#dfe6f2]" aria-hidden="true"/>
             </h2>
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
               {suggestions.map((item) => (
-                <button key={item.icon} type="button" onClick={() => search(item.title, item.answer)} className="group flex min-h-[106px] min-w-0 cursor-pointer flex-col items-start justify-between gap-3 rounded-[17px] border border-[#e5eaf3] bg-white p-3 text-left shadow-[0_3px_10px_#253c6307] transition-colors hover:border-[#a3c3f9] hover:bg-[#fbfdff] sm:min-h-[111px] sm:p-3.5">
+                <button key={item.icon} type="button" onClick={() => search(item[language].title)} className="group flex min-h-[106px] min-w-0 cursor-pointer flex-col items-start justify-between gap-3 rounded-[17px] border border-[#e5eaf3] bg-white p-3 text-left shadow-[0_3px_10px_#253c6307] transition-colors hover:border-[#a3c3f9] hover:bg-[#fbfdff] sm:min-h-[111px] sm:p-3.5">
                   <span className="flex w-full items-start justify-between gap-2">
                     <span className={`grid size-9 place-items-center rounded-[10px] ${item.color}`}><Icon name={item.icon}/></span>
                     <Icon name="arrow" className="mt-0.5 size-[15px] text-[#697a94] group-hover:text-[#2563c5]"/>
                   </span>
-                  <span className="font-hindi text-[14px] leading-[1.4] font-semibold text-[#25334b]">{item.title}</span>
+                  <span className="text-sm leading-[1.4] font-semibold text-[#25334b]">{item[language].title}</span>
                 </button>
               ))}
             </div>
@@ -247,22 +300,21 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="flex min-h-[65px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e9edf4] bg-white/75 px-4 py-3 font-hindi text-sm text-[#536178] sm:px-10 lg:px-12">
-        <div className="flex items-center gap-2"><span className="mb-0.5 size-[7px] shrink-0 rounded-full bg-[#34A853]"/>आपका AI व्यापार सहायक</div>
-        <div className="flex items-center gap-2"><Icon name="globe" className="mb-0.5 size-[17px]"/>हिंदी</div>
+      <footer className="flex min-h-[65px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e9edf4] bg-white/75 px-4 py-3 text-sm text-[#536178] sm:px-10 lg:px-12">
+        <div className="flex items-center gap-2"><span className="mb-0.5 size-[7px] shrink-0 rounded-full bg-[#34A853]"/>{text.footer}</div>
+        <div className="flex items-center gap-2"><Icon name="globe" className="mb-0.5 size-[17px]"/>{languages.find(({ id }) => id === language)?.label}</div>
       </footer>
 
-      <dialog ref={dialog} onClose={() => setPanel(null)} aria-labelledby="panel-title" className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-3xl border border-[#e5eaf3] bg-white p-6 font-hindi text-[#182236] shadow-xl backdrop:bg-[#172339]/30">
+      <dialog ref={dialog} aria-labelledby="panel-title" className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-3xl border border-[#e5eaf3] bg-white p-6 text-[#182236] shadow-xl backdrop:bg-[#172339]/30">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="panel-title" className="text-xl font-bold">{panel === 'settings' ? 'सेटिंग्स' : 'प्रोफ़ाइल'}</h2>
-          <button type="button" aria-label="बंद करें" autoFocus onClick={() => dialog.current?.close()} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
+          <h2 id="panel-title" className="text-xl font-bold">{text.profile}</h2>
+          <button type="button" aria-label={text.close} autoFocus onClick={() => dialog.current?.close()} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#536178] hover:bg-[#edf4ff]"><Icon name="close"/></button>
         </div>
-        {panel === 'settings' ? (
-          <label className="mt-3 flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl bg-[#f3f7ff] px-3 text-[15px]">
-            होमपेज पर सुझाव दिखाएँ
-            <input type="checkbox" checked={showSuggestions} onChange={(event) => setShowSuggestions(event.target.checked)} className="size-5 accent-[#2864ce]"/>
-          </label>
-        ) : <p className="mt-3 text-[15px] leading-7 text-[#536178]">आप अतिथि के रूप में यह डेमो इस्तेमाल कर रहे हैं। आपकी खोजें सेव नहीं होतीं।</p>}
+        <p className="mt-3 text-[15px] leading-7 text-[#536178]">{text.guest}</p>
+        <label className="mt-3 flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl bg-[#f3f7ff] px-3 text-[15px]">
+          {text.showSuggestions}
+          <input type="checkbox" checked={showSuggestions} onChange={(event) => setShowSuggestions(event.target.checked)} className="size-5 shrink-0 accent-[#2864ce]"/>
+        </label>
       </dialog>
     </div>
   )
