@@ -261,7 +261,16 @@ export default function App() {
       <main className="relative isolate flex flex-1 flex-col items-center px-4 pb-14 pt-14 sm:px-8 sm:pb-[76px] sm:pt-[clamp(76px,12vh,114px)]">
         <BusinessBackdrop />
         <div className="relative z-[1] flex w-full max-w-[788px] flex-col items-center">
-          <div className="grid size-[72px] place-items-center rounded-[22px] border border-[#e8eef9] bg-white shadow-[0_6px_24px_#3970ca16,0_2px_4px_#3b61a408] sm:size-[80px] sm:rounded-[24px]"><Spark /></div>
+          <div className="grid size-[72px] place-items-center rounded-[22px] border border-[#e8eef9] bg-white shadow-[0_6px_24px_#3970ca16,0_2px_4px_#3b61a408] sm:size-[80px] sm:rounded-[24px]">
+            <svg aria-hidden="true" viewBox="0 0 32 32" className="size-[50px]" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 13h20v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" fill="#fff5dc" stroke="#254066" strokeWidth="1.5"/>
+              <rect x="9" y="17" width="7" height="5" rx="1" fill="#a9d6ff" stroke="#254066" strokeWidth="1.3"/>
+              <path d="M19 27v-8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8" fill="#4285F4" stroke="#254066" strokeWidth="1.3"/>
+              <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1z" fill="#fff5dc"/>
+              <path d="M7.5 6H12l-2 6v1a3 3 0 0 1-6 0v-1zM16 6h4l2 6v1a3 3 0 0 1-6 0z" fill="#EA4335"/>
+              <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1zM5 27h22" fill="none" stroke="#254066" strokeWidth="1.5"/>
+            </svg>
+          </div>
           <div className="mt-[22px] inline-flex items-center gap-2 rounded-full border border-[#dfeaff] bg-[#edf4ff] px-3.5 py-1 text-sm font-semibold text-[#285cb5]"><span className="size-1.5 rounded-full bg-[#4285F4]"/>{text.badge}</div>
           <h1 className="mt-5 text-center text-[clamp(29px,7.4vw,54px)] leading-[1.28] font-bold tracking-[-0.045em] text-[#182236] sm:mt-[22px]">{text.heading}</h1>
           <p className="mt-2 text-center text-base leading-7 text-[#57647a] sm:text-lg">{text.subtitle}</p>
