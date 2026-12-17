@@ -246,7 +246,7 @@ export default function App() {
               <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1zM5 27h22" fill="none" stroke="#254066" strokeWidth="1.5"/>
             </svg>
           </span>
-          <span className="text-[19px] font-bold tracking-[-0.055em] text-[#192437]">Vyapar <span className="text-[#2763cc]">AI</span></span>
+          <span className="text-[19px] font-bold tracking-[-0.055em] text-[#192437]">Sells <span className="text-[#2763cc]">Analyzer</span></span>
         </button>
         <div className="flex items-center gap-2 sm:gap-4">
           <div role="group" aria-label={text.language} className="flex items-center gap-0.5 rounded-full border border-[#e5ebf5] bg-[#f6f8fc] p-0.5">
