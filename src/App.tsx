@@ -236,7 +236,16 @@ export default function App() {
     <div className={`flex min-h-dvh flex-col ${language === 'hi' ? 'font-hindi' : 'font-sans'}`}>
       <header className="z-10 flex min-h-[74px] flex-wrap items-center justify-between gap-2 border-b border-[#e9edf4] bg-white px-3 py-2 sm:px-10 lg:px-12">
         <button type="button" onClick={reset} lang="en" aria-label="Vyapar AI home" className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl font-sans">
-          <span className="grid size-[35px] place-items-center rounded-[11px] bg-[#336fdc] shadow-[0_3px_8px_#4285f438]"><Spark small /></span>
+          <span className="grid size-[35px] place-items-center rounded-[11px] bg-[#eaf2ff] shadow-[0_3px_8px_#4285f42b]">
+            <svg aria-hidden="true" viewBox="0 0 32 32" className="size-7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 13h20v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" fill="#fff5dc" stroke="#254066" strokeWidth="1.5"/>
+              <rect x="9" y="17" width="7" height="5" rx="1" fill="#a9d6ff" stroke="#254066" strokeWidth="1.3"/>
+              <path d="M19 27v-8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8" fill="#4285F4" stroke="#254066" strokeWidth="1.3"/>
+              <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1z" fill="#fff5dc"/>
+              <path d="M7.5 6H12l-2 6v1a3 3 0 0 1-6 0v-1zM16 6h4l2 6v1a3 3 0 0 1-6 0z" fill="#EA4335"/>
+              <path d="M7.5 6h17l3.5 6v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-1zM5 27h22" fill="none" stroke="#254066" strokeWidth="1.5"/>
+            </svg>
+          </span>
           <span className="text-[19px] font-bold tracking-[-0.055em] text-[#192437]">Vyapar <span className="text-[#2763cc]">AI</span></span>
         </button>
         <div className="flex items-center gap-2 sm:gap-4">
